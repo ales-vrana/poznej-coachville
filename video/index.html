@@ -64,6 +64,23 @@
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen></iframe>
         </div>
+
+        <!-- Formular po primer videu: zobrazi se od 20:00 prehravani (data-show-at v sekundach) -->
+        <div id="primer-form-box" class="primer-form" data-show-at="1200" hidden>
+          <form id="primer-form" novalidate>
+            <label for="primer-answer" class="primer-form__q">Jaký konkrétní výsledek chceš získat ze strategického setkání? Co by pro tebe bylo užitečné?</label>
+            <textarea id="primer-answer" name="answer" rows="3" required maxlength="5000" placeholder="Napiš svoji odpověď…"></textarea>
+            <label for="primer-email" class="primer-form__label">Tvůj e-mail</label>
+            <input id="primer-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="jmeno@email.cz" />
+            <div class="primer-form__hp" aria-hidden="true">
+              <label for="primer-website">Nevyplňuj</label>
+              <input id="primer-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p id="primer-error" class="primer-form__error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary primer-form__btn">Odeslat</button>
+          </form>
+          <p id="primer-thanks" class="primer-form__thanks" role="status" hidden>Děkujeme, tvoji odpověď jsme přijali a setkání tomu přizpůsobíme.</p>
+        </div>
       </div>
     </section>
 
@@ -354,6 +371,92 @@
     </div>
   </footer>
 
+  <style>
+    .primer-form { max-width: 720px; margin: 2rem auto 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 1.75rem 1.5rem; text-align: left; border-top: 4px solid var(--teal); }
+    .primer-form__q { display: block; font-weight: 700; color: var(--navy); font-size: 1.15rem; line-height: 1.4; margin-bottom: .75rem; }
+    .primer-form__label { display: block; font-weight: 600; color: var(--navy); margin: 1rem 0 .4rem; }
+    .primer-form textarea, .primer-form input[type=email] { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: .8rem 1rem; border: 1.5px solid var(--gray-line); border-radius: 10px; background: var(--cream); color: var(--dark); }
+    .primer-form textarea { resize: vertical; min-height: 5.5em; }
+    .primer-form textarea:focus, .primer-form input[type=email]:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(56,192,195,.2); }
+    .primer-form__btn { margin-top: 1.25rem; border: 0; cursor: pointer; }
+    .primer-form__btn[disabled] { opacity: .6; cursor: wait; }
+    .primer-form__error { color: #B3261E; font-weight: 600; margin: .75rem 0 0; }
+    .primer-form__thanks { font-weight: 700; color: var(--navy); font-size: 1.1rem; margin: 0; }
+    .primer-form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .primer-form.is-new { animation: primerIn .6s var(--ease); }
+    @keyframes primerIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  </style>
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('primer-form-box');
+      if (!box) return;
+      var SHOW_AT = Number(box.dataset.showAt) || 1200;
+      var KEY_SHOWN = 'cv_primer_form_shown', KEY_SENT = 'cv_primer_form_sent';
+      var form = document.getElementById('primer-form');
+      var thanks = document.getElementById('primer-thanks');
+      var errEl = document.getElementById('primer-error');
+      var lastSeconds = 0;
+
+      function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+      function showForm(animate) {
+        if (!box.hidden) return;
+        box.hidden = false;
+        if (animate) box.classList.add('is-new');
+        store(KEY_SHOWN, '1');
+      }
+      function showThanks() { form.hidden = true; thanks.hidden = false; }
+
+      // Testovani: /video?formular=1 zobrazi formular hned
+      var params = new URLSearchParams(location.search);
+      if (params.get('formular') === '1' || read(KEY_SHOWN) === '1') showForm(false);
+      if (read(KEY_SENT) === '1') { showForm(false); showThanks(); }
+
+      var iframe = document.querySelector('.video-primary iframe');
+      if (iframe && window.Vimeo && window.Vimeo.Player) {
+        var player = new Vimeo.Player(iframe);
+        var check = function (d) {
+          lastSeconds = d.seconds;
+          if (d.seconds >= SHOW_AT) showForm(true);
+        };
+        player.on('timeupdate', check);
+        player.on('seeked', check);
+      }
+
+      var utm = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (params.get(k)) utm[k] = params.get(k);
+      });
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        errEl.hidden = true;
+        var answer = form.answer.value.trim();
+        var email = form.email.value.trim();
+        if (answer.length < 3) { errEl.textContent = 'Napiš prosím svou odpověď.'; errEl.hidden = false; form.answer.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { errEl.textContent = 'Zadej prosím platný e-mail.'; errEl.hidden = false; form.email.focus(); return; }
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true; btn.textContent = 'Odesílám…';
+        fetch('/api/primer-odpoved', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answer: answer, email: email, website: form.website.value, videoSeconds: lastSeconds, utm: utm })
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.j && res.j.error);
+            store(KEY_SENT, '1');
+            showThanks();
+          })
+          .catch(function (e) {
+            errEl.textContent = (e && e.message) || 'Odeslání se nepovedlo, zkus to prosím za chvíli znovu.';
+            errEl.hidden = false;
+            btn.disabled = false; btn.textContent = 'Odeslat';
+          });
+      });
+    })();
+  </script>
   <script>
     document.querySelectorAll('[data-door]').forEach(el => {
       el.addEventListener('click', () => {
