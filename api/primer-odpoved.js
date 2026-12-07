@@ -1,14 +1,10 @@
 // Vercel Serverless Function: POST /api/primer-odpoved
 // Prijme odpoved zajemce z formulare pod primer videem (/video) a:
 //   1) posle notifikaci pres Resend na obchodni tym,
-//   2) ulozi odpoved jako soubor do GitHub repa (archiv "napevno"),
-//   3) prida poznamku do Pipedrive (otevreny deal osoby s timto e-mailem, jinak osoba).
+//   2) prida poznamku do Pipedrive (otevreny deal osoby s timto e-mailem, jinak osoba).
 //
 // Promenne prostredi (Vercel -> Settings -> Environment Variables):
 //   RESEND_API_KEY        povinne
-//   GITHUB_LOG_TOKEN      fine-grained token s pravem Contents: Read and write na log repo
-//   GITHUB_LOG_REPO       napr. "ales-vrana/coachville-primer-odpovedi" (SOUKROME repo)
-//   GITHUB_LOG_BRANCH     volitelne, vychozi "main"
 //   PIPEDRIVE_API_TOKEN   API token uzivatele v Pipedrive (Nastaveni -> Osobni preference -> API)
 //   NOTIFY_TO             volitelne, carkou oddelene adresy (prepise vychozi seznam)
 //   NOTIFY_FROM           volitelne, vychozi "CoachVille notifikace <notifikace@coachville.eu>"
@@ -123,50 +119,6 @@ async function savePipedrive({ email, answer, when }) {
   };
 }
 
-// ---------- GitHub log ----------
-async function saveGithub({ email, answer, now, meta }) {
-  const token = process.env.GITHUB_LOG_TOKEN;
-  const repo = process.env.GITHUB_LOG_REPO;
-  const branch = process.env.GITHUB_LOG_BRANCH || 'main';
-  if (!token || !repo) return { ok: false, skipped: true, info: 'GITHUB_LOG_TOKEN / GITHUB_LOG_REPO nejsou nastavené' };
-
-  const iso = now.toISOString();
-  const month = iso.slice(0, 7);
-  const stamp = iso.replace(/[:.]/g, '-');
-  const safeMail = email.toLowerCase().replace(/[^a-z0-9@._-]/g, '_');
-  const rand = Math.random().toString(36).slice(2, 7);
-  const path = `odpovedi/${month}/${stamp}_${safeMail}_${rand}.md`;
-
-  const md =
-    `---\n` +
-    `datum: ${iso}\n` +
-    `email: ${email}\n` +
-    `zdroj: poznej.coachville.eu/video\n` +
-    `cas_videa_s: ${meta.videoSeconds ?? ''}\n` +
-    `utm: ${JSON.stringify(meta.utm || {})}\n` +
-    `---\n\n` +
-    `**${QUESTION}**\n\n` +
-    `${answer}\n`;
-
-  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${encodeURI(path)}`, {
-    method: 'PUT',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'poznej-coachville-primer-form',
-    },
-    body: JSON.stringify({
-      message: `Odpověď po primer videu: ${email}`,
-      content: Buffer.from(md, 'utf8').toString('base64'),
-      branch,
-    }),
-  });
-  if (!res.ok) throw new Error(`GitHub ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const json = await res.json();
-  return { ok: true, url: json.content && json.content.html_url, info: path };
-}
-
 // ---------- Resend ----------
 function buildEmail({ email, answer, when, pd }) {
   const subject = `Zájemce ${email} si přehrál primer video a zapsal odpověď`;
@@ -177,7 +129,7 @@ function buildEmail({ email, answer, when, pd }) {
   } else if (pd && pd.ok) {
     pdLine = `Pipedrive: osoba nemá otevřený deal, poznámka uložena k <a href="https://coachville.pipedrive.com/person/${pd.personId}" style="color:#394A82;">osobě</a>.`;
   } else if (pd && pd.notFound) {
-    pdLine = 'Pipedrive: osoba s tímto e-mailem nebyla nalezena, odpověď je jen v tomto e-mailu a v archivu.';
+    pdLine = 'Pipedrive: osoba s tímto e-mailem nebyla nalezena, odpověď je jen v tomto e-mailu.';
   } else {
     pdLine = 'Pipedrive: odpověď se nepodařilo uložit, zkontrolujte prosím ručně.';
   }
@@ -247,17 +199,14 @@ module.exports = async function handler(req, res) {
 
   const now = new Date();
   const when = pragueTime(now);
-  const meta = {
-    videoSeconds: Number.isFinite(Number(body.videoSeconds)) ? Math.round(Number(body.videoSeconds)) : null,
-    utm: typeof body.utm === 'object' && body.utm ? body.utm : {},
-  };
 
-  // GitHub a Pipedrive paralelne, Resend az potom (aby e-mail obsahoval odkaz na deal).
-  const [gh, pdSettled] = await Promise.allSettled([
-    saveGithub({ email, answer, now, meta }),
-    savePipedrive({ email, answer, when }),
-  ]);
-  const pd = pdSettled.status === 'fulfilled' ? pdSettled.value : { ok: false, info: String(pdSettled.reason) };
+  // Nejdriv Pipedrive (aby e-mail obsahoval odkaz na deal), pak Resend.
+  let pd;
+  try {
+    pd = await savePipedrive({ email, answer, when });
+  } catch (e) {
+    pd = { ok: false, info: String(e) };
+  }
 
   let mail;
   try {
@@ -266,10 +215,8 @@ module.exports = async function handler(req, res) {
     mail = { ok: false, info: String(e) };
   }
 
-  const ghResult = gh.status === 'fulfilled' ? gh.value : { ok: false, info: String(gh.reason) };
-  console.log(JSON.stringify({ evt: 'primer-odpoved', email, mail, github: ghResult, pipedrive: pd }));
+  console.log(JSON.stringify({ evt: 'primer-odpoved', email, mail, pipedrive: pd }));
 
-  // Uspech pro zajemce, kdyz odpoved neco ulozilo (e-mail, archiv nebo Pipedrive).
-  if (mail.ok || ghResult.ok || pd.ok) return res.status(200).json({ ok: true });
+  if (mail.ok || pd.ok) return res.status(200).json({ ok: true });
   return res.status(500).json({ ok: false, error: 'Odeslání se nepovedlo, zkus to prosím za chvíli znovu.' });
 };
