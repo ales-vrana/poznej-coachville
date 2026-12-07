@@ -51,7 +51,7 @@
     <section class="hero hero--light">
       <div class="hero-content">
         <span class="label">Video · 20 minut</span>
-        <h1>95 % absolventů získá platící klienty do 6 měsíců</h1>
+        <h1 class="h1--video">95 % studentů získá platící klienty během <span style="white-space:nowrap">2-6 měsíců</span></h1>
         <p class="lead mx-auto">Pusť si úvodní video a pak si poslechni příběhy studentů, kteří to dokázali.</p>
       </div>
 
@@ -372,6 +372,8 @@
   </footer>
 
   <style>
+    /* Headline o 3 body (4 px) mensi nez vychozi h1 */
+    .hero h1.h1--video { font-size: clamp(calc(2.1rem - 4px), calc(5.5vw - 4px), calc(3.75rem - 4px)); }
     .primer-form { max-width: 720px; margin: 2rem auto 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 1.75rem 1.5rem; text-align: left; border-top: 4px solid var(--teal); }
     .primer-form__q { display: block; font-weight: 700; color: var(--navy); font-size: 1.15rem; line-height: 1.4; margin-bottom: .75rem; }
     .primer-form__label { display: block; font-weight: 600; color: var(--navy); margin: 1rem 0 .4rem; }
