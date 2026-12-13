@@ -103,6 +103,32 @@
             <p>Efektivní řešení existuje. Jmenuje se Metoda Vnitřní Svoboda. Jedná se o účinnou metodu, jejíž efekty se dostavují často už po prvním použití. Klienti cítí úlevu, méně stresu, větší klid, méně obav, schopnost odpočívat, výrazně méně nechtěných myšlenek, vyšší kreativitu. Účinky metody máme v CoachVille ověřené více než 20 lety s klienty z mnoha zemí.</p>
           </details>
         </section>
+        <section class="coach" aria-labelledby="coach-title">
+          <p class="eyebrow">Kdo vás provede</p>
+          <h3 id="coach-title">S kým budete spolupracovat</h3>
+          <div class="coach-card">
+            <img class="coach-photo" src="/vnitrni-svoboda/assets/ales-vrana-320.webp" srcset="/vnitrni-svoboda/assets/ales-vrana-160.webp 160w, /vnitrni-svoboda/assets/ales-vrana-320.webp 320w" sizes="104px" width="104" height="104" loading="lazy" alt="Aleš Vrána">
+            <div class="coach-info">
+              <p class="coach-name">Aleš Vrána, MCC, MBA</p>
+              <ul class="coach-facts">
+                <li>ICF Master Certified Coach</li>
+                <li>15 let praxe s majiteli firem</li>
+                <li>Zakladatel CoachVille ČR a SK</li>
+              </ul>
+              <a class="coach-li" href="https://www.linkedin.com/in/alesvrana/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Profil na LinkedIn</a>
+            </div>
+          </div>
+          <div class="coach-refs">
+            <figure class="ref">
+              <blockquote><p>S Alešem spolupracuji už delší dobu. Tím jak firma rychle rostla, pomohl mi objevit nové pohledy na věci a situace ve vedení Sonnentoru, které mi připadaly zdánlivě nepřekonatelné. Díky naší spolupráci mám více času a energie na to, abych se věnoval rozvoji firmy. <strong>Na začátku jsem byl hodně skeptický. Na slovo „koučování“ jsem měl opravdu averzi</strong> a také jsem si moc nedovedl představit spolupráci s někým mladším. Koučování mi připadlo nedostupné. Myslel jsem, že koučování je jen pro někoho z jiné planety např. pro sportovní a podnikatelské superstar a ne pro někoho, kdo vede obyčejnou bylinkovou firmu na jižní Moravě. Nejtěžší bylo pro mne to první rozhodnutí to prostě vyzkoušet. Dnes jsem za to vděčný.</p></blockquote>
+              <figcaption><b>Josef Dvořáček</b><span>CEO, SONNENTOR CZ</span></figcaption>
+            </figure>
+            <figure class="ref">
+              <blockquote><p>Aleš je již 2 roky mým koučem a <strong>za tu dobu se nám společně podařilo moji realitní kancelář posunout na 1. místo v České republice se sítí Century 21.</strong> S Alešem najdeme pravidelně čas podívat se na moje podnikání i osobní život s nadhledem a většinou objevíme novou cestu, jak se posunout dopředu, jak hrát moji hru lépe… Aleš má neuvěřitelné zkušenosti a schopnost komunikovat se mnou tak, aby to rezonovalo s mojí filozofií a hodnotami. Myslím, že jsem výjimečně neposlušný a nedisciplinovaný hráč a to, že hrajeme s Alešem již 2 roky je myslím důkaz, že ví jak na to… Určitě bych Aleše doporučil zvlášť těm, kdo si myslí, že u nich to bude pro kouče skutečná výzva.</p></blockquote>
+              <figcaption><b>Pavel Berka</b><span>Lídr 29 makléřů a jedné z nejlepších kanceláří v Century 21</span></figcaption>
+            </figure>
+          </div>
+        </section>
         <div class="video-tools" hidden><button type="button" class="quiet" id="result-mail">Poslat si odkaz e-mailem</button></div>
       </article>
       <div class="result-foot"><button type="button" class="secondary" id="edit">Upravit odpovědi</button><button type="button" class="quiet" id="again">Projít znovu</button></div>`;
