@@ -121,11 +121,11 @@
           <div class="coach-refs">
             <figure class="ref">
               <blockquote><p>S Alešem spolupracuji už delší dobu. Tím jak firma rychle rostla, pomohl mi objevit nové pohledy na věci a situace ve vedení Sonnentoru, které mi připadaly zdánlivě nepřekonatelné. Díky naší spolupráci mám více času a energie na to, abych se věnoval rozvoji firmy. <strong>Na začátku jsem byl hodně skeptický. Na slovo „koučování“ jsem měl opravdu averzi</strong> a také jsem si moc nedovedl představit spolupráci s někým mladším. Koučování mi připadlo nedostupné. Myslel jsem, že koučování je jen pro někoho z jiné planety např. pro sportovní a podnikatelské superstar a ne pro někoho, kdo vede obyčejnou bylinkovou firmu na jižní Moravě. Nejtěžší bylo pro mne to první rozhodnutí to prostě vyzkoušet. Dnes jsem za to vděčný. Aleš mi pomohl vnést jiný pohled a překonat řadu obtížných situací. Vedení firmy mě opravdu baví a růst i rozvoj firmy beru s pokorou jako dar a není jediným smyslem mého podnikání. Rád se stále učím a objevuji nové příležitosti. <strong>Investice do mého rozvoje se mi opravdu vrátila.</strong></p></blockquote>
-              <figcaption><b>Josef Dvořáček</b><span>CEO, SONNENTOR CZ</span></figcaption>
+              <figcaption><img class="ref-photo" src="/vnitrni-svoboda/assets/ref-josef-dvoracek.webp" width="52" height="52" loading="lazy" alt="Josef Dvořáček"><span class="ref-who"><b>Josef Dvořáček</b><span>CEO, SONNENTOR CZ</span></span></figcaption>
             </figure>
             <figure class="ref">
               <blockquote><p>Aleš je již 2 roky mým koučem a <strong>za tu dobu se nám společně podařilo moji realitní kancelář posunout na 1. místo v České republice se sítí Century 21.</strong> S Alešem najdeme pravidelně čas podívat se na moje podnikání i osobní život s nadhledem a většinou objevíme novou cestu, jak se posunout dopředu, jak hrát moji hru lépe… Aleš má neuvěřitelné zkušenosti a schopnost komunikovat se mnou tak, aby to rezonovalo s mojí filozofií a hodnotami. Myslím, že jsem výjimečně neposlušný a nedisciplinovaný hráč a to, že hrajeme s Alešem již 2 roky je myslím důkaz, že ví jak na to… Určitě bych Aleše doporučil zvlášť těm, kdo si myslí, že u nich to bude pro kouče skutečná výzva.</p></blockquote>
-              <figcaption><b>Pavel Berka</b><span>Lídr 29 makléřů a jedné z nejlepších kanceláří v Century 21</span></figcaption>
+              <figcaption><img class="ref-photo" src="/vnitrni-svoboda/assets/ref-pavel-berka.webp" width="52" height="52" loading="lazy" alt="Pavel Berka"><span class="ref-who"><b>Pavel Berka</b><span>Lídr 29 makléřů a jedné z nejlepších kanceláří v Century 21</span></span></figcaption>
             </figure>
           </div>
         </section>
