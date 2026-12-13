@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/vnitrni-svoboda/api/:path*",
+      "destination": "https://start.coachville.eu/vnitrni-svoboda/api/:path*"
+    },
+    {
       "source": "/ales",
       "destination": "https://start.coachville.eu/ales"
     },

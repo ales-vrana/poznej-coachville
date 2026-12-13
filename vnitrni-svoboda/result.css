@@ -1,0 +1,69 @@
+.result .score{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:8px 0 11px}
+.score-caption{font-size:.96rem;line-height:1.45}
+.score-number{white-space:nowrap}
+.result .result-title{margin:19px 0 6px;font-size:clamp(1.55rem,5vw,2.1rem);color:var(--navy-deep);line-height:1.2}
+.result .score-help{margin:-10px 0 15px;color:var(--muted);font-size:.875rem}
+.result .score-help summary{cursor:pointer;width:fit-content;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}
+.result .quiz-reading{padding:14px 14px 10px;border-left:3px solid var(--teal);background:#f2f8f8;border-radius:0 10px 10px 0}
+.result .quiz-reading h2{color:var(--navy-deep);font-size:clamp(1.02rem,4vw,1.3rem);margin:0 0 6px;line-height:1.25;letter-spacing:normal}
+.result .quiz-reading p{margin:6px 0}
+.result .quiz-reading strong{color:var(--text)}
+.result .video-section{width:100%;max-width:500px;min-width:0;margin:20px auto 0}
+.result .video-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:8px}
+.result .video-heading>div{flex:1 1 270px;min-width:0}
+.result .video-intro{font-size:1rem;font-weight:750;color:var(--navy-deep);margin:0;line-height:1.35}
+.result .video-meta{font-size:.875rem;line-height:1.4;margin:3px 0 0;color:var(--muted)}
+.result .video-read{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px;color:var(--navy-deep);font-size:.9rem;white-space:nowrap}
+.result .video-read:focus-visible{outline:2px solid var(--navy-deep);outline-offset:3px}
+.result .video-shell{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:12px;background:#1a2030}
+.result .video-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.result .video-error{margin:8px 0 0}
+.result .video-error p{margin:0 0 5px}
+.result #consult-summary-title,.result #consult-title{scroll-margin-top:16px}
+@media(max-width:370px){.result .video-heading{display:block}.result .video-read{min-height:44px}}
+.result .preview-note{font-size:.82rem;line-height:1.5;margin:8px 0;color:var(--muted)}
+.result .video-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin:6px 0}
+.result .video-tools .quiet{padding-inline:6px;text-align:left}
+.result .consultation{margin:16px 0 8px;padding:14px 12px 10px;background:#eef7f7;border:1px solid #c5e0e0;border-radius:14px}
+.result .consultation h3{margin:0 0 6px;color:var(--navy-deep);font-size:clamp(1.13rem,4vw,1.58rem);line-height:1.35}
+.result .consultation .consult-intro{font-size:.875rem;line-height:1.55;margin:0 0 12px}
+.consult-frame{border:0;width:100%;height:650px;display:block;background:transparent}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:650px){.result .consultation{padding:18px 17px 12px}}
+
+.consult-success p:last-child{margin-bottom:0;color:var(--navy-deep)}
+
+.result .consult-summary{border-top:1px solid var(--line);margin:18px 0 8px;padding:16px 0 4px}
+.result .consult-summary h3,.result .consult-summary h4{color:var(--navy-deep);margin:0 0 8px}
+.result .consult-summary h3{font-size:clamp(1.18rem,4vw,1.42rem)}
+.result .consult-summary h4{font-size:1rem;margin-top:16px}
+.result .consult-summary .secondary{max-width:100%;margin-top:5px}
+
+.result .consult-summary{max-width:500px;margin:20px auto 8px;padding-top:16px}
+.result .consult-summary h3{margin:0 0 15px}
+.result .consult-summary h4{font-size:1.04rem;line-height:1.35;margin:0 0 5px}
+.result .read-block{margin:0 0 16px}
+.result .read-block p,.result .read-invite p{margin:0;line-height:1.55}
+.result .read-benefits{margin:0;padding-inline-start:1.25rem;color:var(--muted)}
+.result .read-benefits li{margin:4px 0 8px;padding-inline-start:2px;line-height:1.5}
+.result .read-benefits li::marker{color:var(--navy-deep)}
+.result .consult-summary strong{color:var(--navy-deep)}
+.result .read-invite{border:1px solid #c5e0e0;border-radius:12px;padding:14px;background:#eef7f7;margin-top:16px}
+.result .read-invite p+p{margin-top:8px}
+.result .read-invite .read-next{margin:10px 0 4px}
+.result .read-invite button{width:100%;margin:2px 0 0;white-space:normal;line-height:1.35}
+.result .read-more{margin-top:14px;color:var(--muted)}
+.result .read-more summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--navy-deep);text-decoration:underline;text-underline-offset:.2em}
+.result .read-more summary:focus-visible{outline:2px solid var(--navy-deep);outline-offset:3px}
+
+/* Kontaktní formulář v provozu (převzato z consult-demo.html v20, jen bez iframe). */
+.result .consult-form{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 4px}
+.result .consult-form label{display:grid;gap:4px;font-weight:650;min-width:0;color:var(--text);font-size:.95rem}
+.result .consult-form input,.result .consult-form select{width:100%;min-height:46px;font:inherit;font-weight:400;border:1px solid #9daac8;border-radius:9px;padding:8px 10px;color:#222534;background:#fff}
+.result .consult-form input:focus-visible,.result .consult-form select:focus-visible{outline:2px solid #394a82;outline-offset:1px}
+.result .consult-form button{width:100%;margin-top:3px}
+.result .consult-form .full{grid-column:1/-1}
+.result .consult-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.result .consult-error{margin:0;color:#9b1c1c;font-weight:650;font-size:.9rem}
+.result .consult-privacy{margin:0;font-size:.78rem;color:var(--muted)}
+@media(min-width:490px){.result .consult-form{grid-template-columns:1fr 1fr}}
