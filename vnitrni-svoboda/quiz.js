@@ -30,7 +30,7 @@ if (typeof document !== "undefined") {
     $('#back').onclick=()=>{if(i>0){i--;render();}else home();};
     $('#qform').onchange=e=>{if(e.target.name==='answer'){answers[i]=e.target.value;$('#next').disabled=false;}};
     $('#qform').onsubmit=e=>{e.preventDefault();if(answers[i]===undefined)return;if(i<9){i++;render();}else result();};
-    window.mvs?.track('quiz_q',{q:i+1});
+    window.mvs?.track('quiz_q',{q:i+1,a:answers.slice(0,i)});
     focusView();
   }
   function result(){
@@ -38,7 +38,7 @@ if (typeof document !== "undefined") {
     const interpret=window.buildQuizInterpretation(answers);
     if(!interpret) return;
     closeResult=window.mountQuizResult(view,interpret);
-    window.mvs?.step('quiz_done',{score:interpret.score});
+    window.mvs?.step('quiz_done',{score:interpret.score,a:answers.slice(0,10)});
     $('#edit').onclick=()=>{i=9;render();};$('#again').onclick=start;
     $('#result-mail').onclick=()=>{
       $('#demo-title').textContent='Poslat si odkaz e-mailem';
