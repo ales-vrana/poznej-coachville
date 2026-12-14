@@ -103,7 +103,7 @@
             <p>Efektivní řešení existuje. Jmenuje se Metoda Vnitřní Svoboda. Jedná se o účinnou metodu, jejíž efekty se dostavují často už po prvním použití. Klienti cítí úlevu, méně stresu, větší klid, méně obav, schopnost odpočívat, výrazně méně nechtěných myšlenek, vyšší kreativitu. Účinky metody máme v CoachVille ověřené více než 20 lety s klienty z mnoha zemí.</p>
           </details>
         </section>
-        <section class="coach" aria-labelledby="coach-title">
+        <section class="coach" aria-labelledby="coach-title" hidden>
           <p class="eyebrow">Kdo vás provede</p>
           <h3 id="coach-title">S kým budete spolupracovat</h3>
           <div class="coach-card">
@@ -216,7 +216,8 @@
     }
     const summary = q('.consult-summary');
     // Texty „Raději čtu“ se ukážou až po kliknutí na Raději čtu, při výzvě ve videu, nebo když video nejde přehrát.
-    function showSummary() { if (summary.hidden) summary.hidden = false; }
+    const coach = q('.coach');
+    function showSummary() { if (summary.hidden) summary.hidden = false; if (coach && coach.hidden) coach.hidden = false; }
     function fail() {
       if (active && panel.hidden) { errorPanel.hidden=false; showSummary(); }
     }
