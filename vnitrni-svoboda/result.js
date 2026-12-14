@@ -62,7 +62,7 @@
           <h3 id="consult-title" tabindex="-1">Získejte bezplatnou 30minutovou telefonickou nebo online konzultaci</h3>
           <p class="consult-intro">Naplánujeme termín bezplatné konzultace, která ukáže, jestli bude metoda účinná i pro vaši konkrétní situaci.</p>
         </section>
-        <section class="consult-summary" aria-labelledby="consult-summary-title">
+        <section class="consult-summary" aria-labelledby="consult-summary-title" hidden>
           <h3 id="consult-summary-title" tabindex="-1">Raději čtu</h3>
 
           <div class="read-block">
@@ -214,11 +214,15 @@
         }
       });
     }
+    const summary = q('.consult-summary');
+    // Texty „Raději čtu“ se ukážou až po kliknutí na Raději čtu, při výzvě ve videu, nebo když video nejde přehrát.
+    function showSummary() { if (summary.hidden) summary.hidden = false; }
     function fail() {
-      if (active && panel.hidden) errorPanel.hidden=false;
+      if (active && panel.hidden) { errorPanel.hidden=false; showSummary(); }
     }
     let playerWatch = setTimeout(fail, 14000);
     function openFromButton(via) {
+      showSummary();
       announceForm(via);
       const title = q('#consult-title');
       title.focus({preventScroll:true});
@@ -229,6 +233,7 @@
     readerLink.onclick = (event) => {
       event.preventDefault();
       window.mvs?.step('read_click');
+      showSummary();
       const title = q('#consult-summary-title');
       title.focus({preventScroll:true});
       title.scrollIntoView({block:'start'});
@@ -243,6 +248,7 @@
       if (bucket > sentBucket) { sentBucket = bucket; window.mvs?.track('video', {sec: Math.round(maxSec), dur: Math.round(dur)}); }
       if (data.seconds >= cueSeconds) {
         window.mvs?.step('cue');
+        showSummary();
         if (active && panel.hidden) announceForm('video');
       }
     }
