@@ -44,8 +44,7 @@
         <section class="video-section" aria-labelledby="video-title">
           <div class="video-heading">
             <div>
-              <p class="video-intro" id="video-title">Přehrejte si toto video 8 minut a zjistěte, jestli je to řešení pro vás:</p>
-              <p class="video-meta">8:30 · České titulky</p>
+              <p class="video-intro" id="video-title">Nyní si přehrajte toto krátké video:</p>
             </div>
             <a class="quiet video-read" href="#consult-summary-title">Raději čtu</a>
           </div>
