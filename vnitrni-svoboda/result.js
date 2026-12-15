@@ -151,7 +151,7 @@
           <label>Křestní jméno <input id="contact-name" name="name" type="text" maxlength="120" autocomplete="given-name" required></label>
           <label>Telefon <input id="contact-phone" name="phone" type="tel" inputmode="tel" maxlength="32" autocomplete="tel" required></label>
           <label class="hp" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
-          <button class="full primary" type="submit">Mám zájem o konzultaci</button>
+          <button class="full primary" type="submit">Chci konzultaci mé situace</button>
           <p class="full consult-error" role="alert" hidden></p>
           <p class="full consult-privacy">Údaje použijeme jen k tomu, abychom vám zavolali a domluvili konzultaci.</p>
         </form>`;
