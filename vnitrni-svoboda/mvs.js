@@ -34,7 +34,7 @@
   const device = () => (matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop');
 
   function track(kind, data) {
-    const body = JSON.stringify({ vid: vid(), kind, utm: utm(), device: device(), internal: internal(), ...(data || {}) });
+    const body = JSON.stringify({ vid: vid(), kind, utm: utm(), device: device(), internal: internal(), hero: document.documentElement.getAttribute('data-hero') || undefined, ...(data || {}) });
     try {
       return fetch(TRACK, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => null);
     } catch { return Promise.resolve(null); }
