@@ -33,7 +33,7 @@
         <p class="eyebrow">Váš výsledek</p>
         <div class="score"><span class="score-caption">Intenzita stresu, obav a nechtěných myšlenek podle vašich odpovědí</span><span class="score-number"><strong>${score}</strong> / 100</span></div>
         <progress aria-label="Intenzita stresu, obav a nechtěných myšlenek podle vašich odpovědí" value="${score}" max="100"></progress>
-        <details class="score-help"><summary>Co znamená skóre?</summary><p>Číslo vychází z toho, jak často jste v prvních pěti odpovědích uvedli jednotlivé situace za poslední dva týdny. Není to diagnóza ani srovnání s ostatními.</p></details>
+        <p class="score-note">Vyšší skóre = vyšší intenzita a četnost. Skóre 30 a více je vhodné řešit, dříve než se rozvine.</p>
         <section class="quiz-reading" aria-labelledby="quiz-reading-title">
           <h2 id="quiz-reading-title" tabindex="-1">Co vyšlo z vašich odpovědí</h2>
           <p><strong>${problem}</strong></p>
