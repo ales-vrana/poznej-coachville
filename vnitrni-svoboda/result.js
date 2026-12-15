@@ -52,6 +52,7 @@
           <div class="video-shell">
             <iframe class="video-frame" title="Metoda Vnitřní svobody: video s českými titulky" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
+          <p class="video-direct"><button type="button" class="quiet" id="consult-direct" aria-controls="consult-panel">Raději si rovnou domluvím konzultaci</button></p>
           <section class="video-error" hidden>
             <p role="status">Pokud video nejde přehrát nebo se formulář neotevře, můžete pokračovat bez videa.</p>
             <button type="button" class="secondary" id="vimeo-form-fallback">Přejít k formuláři</button>
@@ -59,8 +60,7 @@
         </section>
         <span class="visually-hidden" role="status" id="consult-announcement"></span>
         <section class="consultation" id="consult-panel" aria-labelledby="consult-title" hidden>
-          <h3 id="consult-title" tabindex="-1">Získejte bezplatnou 30minutovou telefonickou nebo online konzultaci</h3>
-          <p class="consult-intro">Naplánujeme termín bezplatné konzultace, která ukáže, jestli bude metoda účinná i pro vaši konkrétní situaci.</p>
+          <h3 id="consult-title" tabindex="-1">V bezplatné konzultaci najdeme příčinu, proč se to děje. Rezervujte zde:</h3>
         </section>
         <section class="consult-summary" aria-labelledby="consult-summary-title" hidden>
           <h3 id="consult-summary-title" tabindex="-1">Raději čtu</h3>
@@ -142,8 +142,6 @@
     let active = true;
     let player;
     video.src = vimeoUrl;
-    const ROLES = [['owner-team','Podnikatel se zaměstnanci'],['owner-solo','Podnikatel bez zaměstnanců'],['manager','Zaměstnanec v manažerské roli'],['employee','Zaměstnanec'],['other','v jiné roli než výše uvedené']];
-    const TEAMS = ['1–10','11–30','31–60','61–100','101–150','151–300','301–500','501 a více'];
     // Kontaktní formulář (v20 měl simulaci v sandboxovaném iframe; v provozu je stejný formulář přímo na stránce).
     function announceForm(via) {
       if (!active || !panel.hidden) return;
@@ -153,16 +151,6 @@
         <form class="consult-form" id="lead" autocomplete="on">
           <label>Křestní jméno <input id="contact-name" name="name" type="text" maxlength="120" autocomplete="given-name" required></label>
           <label>Telefon <input id="contact-phone" name="phone" type="tel" inputmode="tel" maxlength="32" autocomplete="tel" required></label>
-          <label class="full">Jsem:
-            <select id="occupation" name="occupation" required>
-              <option value="">Vyberte možnost</option>
-              ${ROLES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}
-            </select></label>
-          <label class="full" id="team-field" hidden>Kolik lidí vedete?
-            <select id="team-size" name="team" disabled>
-              <option value="">Vyberte možnost</option>
-              ${TEAMS.map((t) => `<option>${t}</option>`).join('')}
-            </select></label>
           <label class="hp" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
           <button class="full primary" type="submit">Mám zájem o konzultaci</button>
           <p class="full consult-error" role="alert" hidden></p>
@@ -170,23 +158,15 @@
         </form>`;
       panel.append(wrap);
       panel.hidden=false;
+      const directBtn = q('#consult-direct'); if (directBtn) directBtn.hidden = true;
       fromText.setAttribute('aria-expanded','true');
       fromText.hidden=true;
       announcement.textContent='Pod videem se zobrazil formulář pro konzultaci.';
       errorPanel.hidden=true;
       window.mvs?.step('form_open', {via: via || 'text'});
       const form = wrap.querySelector('form');
-      const occupation = form.querySelector('#occupation');
-      const team = form.querySelector('#team-size');
-      const field = form.querySelector('#team-field');
       const err = form.querySelector('.consult-error');
       const btn = form.querySelector('button[type=submit]');
-      const sync = () => {
-        const show = occupation.value === 'owner-team';
-        field.hidden = !show; team.disabled = !show; team.required = show;
-        if (!show) team.value = '';
-      };
-      occupation.addEventListener('change', sync);
       form.addEventListener('input', () => window.mvs?.step('form_start'), {once: true});
       let sending = false;
       form.addEventListener('submit', async (e) => {
@@ -199,7 +179,7 @@
         try {
           const res = await fetch('/vnitrni-svoboda/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({
             vid: window.mvs?.vid(), utm: window.mvs?.utm(), internal: window.mvs?.internal(), eventId,
-            name: form.elements.name.value, phone: form.elements.phone.value, occupation: occupation.value, team: team.value, web: form.elements.web.value,
+            name: form.elements.name.value, phone: form.elements.phone.value, web: form.elements.web.value,
           })});
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.ok) throw new Error(data.error || 'send');
@@ -230,6 +210,15 @@
       title.scrollIntoView({block:'start'});
     }
     fromText.onclick = () => openFromButton('text');
+    const direct = q('#consult-direct');
+    // Nenápadné tlačítko pod videem: jen formulář, texty a sekce o Alešovi zůstávají skryté (fokus na video).
+    direct.onclick = () => {
+      announceForm('direct');
+      direct.hidden = true;
+      const title = q('#consult-title');
+      title.focus({preventScroll:true});
+      title.scrollIntoView({block:'start', behavior:'smooth'});
+    };
     q('#vimeo-form-fallback').onclick = () => openFromButton('fallback');
     readerLink.onclick = (event) => {
       event.preventDefault();
