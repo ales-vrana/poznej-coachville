@@ -85,7 +85,7 @@
             </ul>
           </div>
 
-          <div class="read-block">
+          <div class="read-block read-method">
             <h4>Jak pracuje Metoda Vnitřní svobody</h4>
             <p>V klidném rozhovoru si při koučování přehrajeme jeden okamžik, kdy se vám hlava rozjede. Všímáme si, co se děje v těle, jaké myšlenky se vracejí a kde jste se naučili být ve střehu. Pak si zkusíte prožít jinou reakci, která vám víc slouží dnes. Tomu ve videu říkám přepis vzorce.</p>
           </div>
@@ -159,6 +159,7 @@
       panel.append(wrap);
       panel.hidden=false;
       const directBtn = q('#consult-direct'); if (directBtn) directBtn.hidden = true;
+      if (typeof placeCoach === 'function') placeCoach();
       fromText.setAttribute('aria-expanded','true');
       fromText.hidden=true;
       announcement.textContent='Pod videem se zobrazil formulář pro konzultaci.';
@@ -197,7 +198,14 @@
     const summary = q('.consult-summary');
     // Texty „Raději čtu“ se ukážou až po kliknutí na Raději čtu, při výzvě ve videu, nebo když video nejde přehrát.
     const coach = q('.coach');
-    function showSummary() { if (summary.hidden) summary.hidden = false; if (coach && coach.hidden) coach.hidden = false; }
+    // Sekce „S kým budete spolupracovat“: při čtení stojí v textu před popisem metody, při samotném formuláři hned pod ním.
+    function placeCoach() {
+      if (!coach) return;
+      if (!summary.hidden) summary.insertBefore(coach, summary.querySelector('.read-method'));
+      else panel.after(coach);
+      coach.hidden = false;
+    }
+    function showSummary() { if (summary.hidden) summary.hidden = false; placeCoach(); }
     function fail() {
       if (active && panel.hidden) { errorPanel.hidden=false; showSummary(); }
     }
