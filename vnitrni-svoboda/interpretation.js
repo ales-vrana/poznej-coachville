@@ -9,7 +9,7 @@
   const themes = {
     A: ['těžká rozhodnutí bez člověka, s nímž je můžete probrat','nemuset být na každé těžké rozhodnutí sami'],
     B: ['pohotovost kvůli firmě a potřeba mít všechno pohlídané','mít volno, aniž byste byli ve střehu kvůli firmě'],
-    C: ['obavy, že se vrátí problém z minulosti','reagovat na to, co se děje teď, bez čekání na návrat starého problému'],
+    C: ['obavy, že se vrátí problém z minulosti','udělat progres a získat lepší výsledky'],
     D: ['pochybnosti, jestli to zvládnete, a nejistota ve vlastních rozhodnutích','udělat důležité rozhodnutí a stát si za ním'],
     E: ['málo radosti z toho, co se povedlo, a ztráta chuti tvořit','mít při práci znovu chuť něco tvořit'],
   };
