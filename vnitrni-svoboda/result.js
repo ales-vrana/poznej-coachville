@@ -60,7 +60,7 @@
         </section>
         <span class="visually-hidden" role="status" id="consult-announcement"></span>
         <section class="consultation" id="consult-panel" aria-labelledby="consult-title" hidden>
-          <h3 id="consult-title" tabindex="-1">V bezplatné konzultaci najdeme příčinu, proč se to děje. Rezervujte zde:</h3>
+          <h3 id="consult-title" tabindex="-1">V bezplatné konzultaci najdeme příčinu, proč se to děje. Zadejte svůj kontakt:</h3>
         </section>
         <section class="consult-summary" aria-labelledby="consult-summary-title" hidden>
           <h3 id="consult-summary-title" tabindex="-1">Raději čtu</h3>
